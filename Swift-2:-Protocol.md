@@ -102,3 +102,35 @@ Cơ bản về mutable mọi người có thể tham khảo tại link (này: ca
            }
         }
     }
+
+
+### 3. Method khởi tạo (init) trong protocol
+
+Trong **Swift** ta có các method đặc biệt dùng để khởi tạo **Class, Struct và Enum** cũng không ngoại lệ (bá đạo tập 3). Protocol trong Swift cũng có thể chứa các method init nhằm đảm bảo rằng ai mà adopt nó thì phải viết chi tiết cho hàm khởi tạo. Thế nhưng riêng với class thì có hơi khác 1 tí:
+
+    protocol MustHaveInit {
+        init() // init thì sẽ ko cần func phía trước
+    }
+
+    struct TestStruct: MustHaveInit {
+        var name:String
+    
+        // Chỗ này bình thường nhé, ko cần từ khóa required
+        init() {
+            name = "Unnamed"
+        }
+    }
+
+    class B: MustHaveInit {
+    
+        required init() { // Chỗ này bắt buộc phải có từ khóa required
+        }
+    }
+
+    class C: B {
+       required init() {} // C là subclass của B, nếu C có hàm init thì ta vẫn cần từ khóa required
+    }
+
+    final class D: MustHaveInit {
+       init() {} // Ở đây thì không cần nữa do D là final class, nghĩa là sẽ không bao giờ có subclass
+    }
