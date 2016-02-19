@@ -78,3 +78,12 @@ Protocol đóng vai trò quan trọng trong việc ẩn đi logic của các đ�
     borrowerObj.borrowMoney(lenderObj, money: 1000)
     // Một thời gian sau chủ nợ tới đòi tiền
     lenderObj.requestPayment()
+
+
+Đoạn code trên đại khái là ta sẽ viết cho 2 đối tượng có thể gọi đến nhau thông qua các method của chúng để vay và trả tiền. Tới đây chương trình không có lỗi và ta tự tin rằng mình đã có kiến thức tốt về hướng đối tượng.
+
+**2. Logic của class nào ra class nấy: tôi biết anh là ai và tôi biết anh có thể làm cái tôi muốn**
+
+Nếu chúng ta để ý sẽ thấy rằng hình như có gì đó không ổn .... Người mượn tiền thì biết rõ số tiền của người cho mượn và người cho mượn cũng thế. Giống kiểu bạn giật bóp tiền người ta rồi tự lấy tiền và khi nợ tới hạn người ta cũng đòi tiền theo cách mà bạn mượn tiền họ. Tới đây ta nói 2 đối tượng chủ nợ và con nợ **biết quá nhiều về nhau** hay nói 1 cách khác là **dính chặt vào nhau (tight)**. Mà đó là điều mà ta nên né tránh trong việc xây dựng ứng dụng có kiến trúc tốt.
+
+Thêm vào đó, cách viết trên ta giả sử nếu mà con nợ (Borrower) có thẻ tín dụng, tiền trong ngân hàng thì sao. Lúc đó ta phải update cả 2 object trên gần như toàn bộ logic cho vay tiền ra sao và trả tiền thế nào !!! Và điều này trong thực tế ta gặp rất nhìu, vd như mối quan hệ giữa đơn hàng (Order) và giỏ hàng (Cart) và Sản Phẩm hoặc Kho ... Theo cách trên là cứ lấy hết ruột gan nhau ra mà xài (dù chúng có được **encapsulation** hay không).
