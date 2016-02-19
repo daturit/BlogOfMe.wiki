@@ -134,3 +134,19 @@ Trong **Swift** ta có các method đặc biệt dùng để khởi tạo **Clas
     final class D: MustHaveInit {
        init() {} // Ở đây thì không cần nữa do D là final class, nghĩa là sẽ không bao giờ có subclass
     }
+
+
+Đối với class, ta cần từ khóa **required** trước khai báo hàm khởi tạo. Mình sẽ làm 1 bài khác chi tiết hơn về các method khởi tạo. Tạm thời ta cứ biết là như vậy trước nhé :).
+
+Thực tế ta sẽ thường gặp từ khóa này khi **subclass một UIView** và viết lại hàm **init** cho nó. Trình biên dịch bắt ta phải required method. Đại loại là như sau:
+
+    class MyView:UIView {
+        init() {}
+
+        // Chỗ này bắt buộc nếu ta có viết lại init(), XCode sẽ nhắc và tự thêm như sau
+        required init?(coder aDecoder: NSCoder) {
+            fatalError("init(coder:) has not been implemented")
+        }
+    }
+
+Lý do là tại vì bản thân **UIView** có adopt 1 protocol tên là: **NSCoding** và trong protocol này có hàm public init?(coder aDecoder: NSCoder)
