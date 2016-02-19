@@ -257,3 +257,6 @@ Lúc này 2 đối tượng Lender - Borrower không còn kết dính nữa, ch�
 **### 4. Tầm quan trọng của Protocol**
 
 **Protocol** hầu như xuất hiện mọi nơi trong ứng dụng iOS, điển hình như: **UITableView và UICollectionView** chỉ làm nhiệm vụ layout các cell, scroll để thấy các cell tiếp theo. Nhưng chúng sẽ không tự giải quyết được có bao nhiêu item, section trong chúng, cũng như cell cho một vị trí cụ thế (indexPath) sẽ ra sao.... Những cái đó sẽ được “ủy thác" cho **datasource**. Tới đây mọi người cũng hiểu luôn cái **delegate** (cũng là dùng Protocol) của 2 view kinh điển này rồi nhé :).
+
+
+Ok tới đây thì bài viết này cũng đã quá dài. Mình thật sự rất cảm kích những ai đã đọc tới đây :). Qua bài viết này, mình hy vọng mọi người sẽ biết thêm về **Protocol **và cách vận dụng chúng trong việc xây dựng ứng dụng iOS.
