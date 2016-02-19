@@ -150,3 +150,34 @@ Thực tế ta sẽ thường gặp từ khóa này khi **subclass một UIView*
     }
 
 Lý do là tại vì bản thân **UIView** có adopt 1 protocol tên là: **NSCoding** và trong protocol này có hàm public init?(coder aDecoder: NSCoder)
+
+### 4. Protocol for class-only
+
+Nói nhanh gọn là **protocol class-only** nghĩa là chỉ xài được cho class mà thôi. Mặc định Protocol là kiểu giá trị (value type), và ta có thể biến nó thành kiểu tham chiếu bằng cách:
+
+    protocol ForClassProtocol:class { // mọi để ý sau tên Protocol có ":class"
+        func test()
+    }
+
+    class TestClass:ForClassProtocol { // OK
+        func test() {}
+    }
+
+    struct TestStruct:ForClassProtocol { // Lỗi
+        func test() {}
+    }
+
+    enum TestEnum:ForClassProtocol { // Lỗi
+        func test() {}
+    }
+
+Protocol:class còn được sử dụng vào mục đích tạo delegate. Nếu ta dùng 1 object (**class instance**) để làm delegate thì chúng ta khai với từ khóa **weak** (để chống retain cycle dẫn tới leak memory). Nhưng nếu ta gán 1 giá trị  (enum/struct) và biến weak này thì sẽ bị báo lỗi do biến weak chỉ đi với kiểu tham chiếu (class) thôi.
+
+    protocol DownloaderDelegate:class {
+        func downloaderHasFinished(downloader:Downloader)
+    }
+
+    class Downloader {
+        weak var delegate:DownloaderDelegate?
+        // Rõ ràng ở đây nếu ta không có :class phía trên protocol sẽ bị báo lỗi. Bỏ weak ra thì sẽ bị retaint cycle nên ta cần nó là như thế
+    }
