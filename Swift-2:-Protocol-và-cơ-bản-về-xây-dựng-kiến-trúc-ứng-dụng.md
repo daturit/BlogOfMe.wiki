@@ -177,3 +177,63 @@ Ta có thể thay đổi logic cho 2 đối tượng trên như sau:
     borrowerObj.askForMoney(lenderObj, money: 1000)
     // Chủ nợ đòi tiền
     lenderObj.requestPayment()
+
+Đoạn code sau phức tạp hơn khá nhiều nhưng đại khái lúc này ta nói rằng việc cho vay (của chủ nợ) và trả nợ (của con nợ) sẽ rõ ràng hơn. Đặc biệt ta không còn bị tình trạng mượn tiền kiểu côn đồ như cách đoạn code trước đó :). Logic cho việc lấy tiền ở đâu là việc riêng của cả 2 mà không muốn cho đối phương biết. Cách viết này tốt hơn cách đầu tiên nhưng vẫn chưa thể giải quyết vấn đề **Lender - Borrower** dính chặt vào nhau. 
+
+
+**3. Tôi không biết bạn là ai nhưng tôi biết bạn có thể làm được cái tôi cần**
+
+Tới đây ta có thể giải quyết vấn đề trên bằng Protocol
+
+    protocol LenderBehavior:class {
+        func lendMoney(borrower:BorrowerBehavior, money:Int) -> Bool
+        func requestPayment()
+    }
+
+    protocol BorrowerBehavior {
+        func askForMoney(lender:LenderBehavior, money:Int)
+        func receiveMoney(lender:LenderBehavior, money:Int)
+        func payMoneyBack() -> Int?
+    }
+
+    // Chủ nợ
+    class Lender:Person, LenderBehavior {
+        var borrower:BorrowerBehavior? // thay vì là Borrower, thay lại BorrowerBehavior 
+    
+        func lendMoney(borrower:BorrowerBehavior, money:Int) -> Bool {
+            // Code như cũ
+        }
+    
+        func requestPayment() {
+            // Code như cũ 
+        }
+    }
+
+    // Con nợ
+    class Borrower:Person, BorrowerBehavior {
+        weak var lender:LenderBehavior?
+        var debt:Int = 0
+    
+        func receiveMoney(lender:LenderBehavior, money:Int) {
+            // code như cũ
+        }
+    
+        func payMoneyBack() -> Int? {
+            // code như cũ
+        }
+    
+        func askForMoney(lender:LenderBehavior, money:Int) {
+            // Code như cũ
+        }
+    }
+
+    // logic vay tiền và đòi tiền đâu đó trong project như sau
+
+    let lenderObj = Lender(name: "Teo", age: 22)
+    lenderObj.money = 2000
+    let borrowerObj = Borrower(name: "Ti", age: 18)
+
+    // Mượn tiền
+    borrowerObj.askForMoney(lenderObj, money: 1000)
+    // Chủ nợ đòi tiền
+    lenderObj.requestPayment()
