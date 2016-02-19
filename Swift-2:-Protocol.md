@@ -43,3 +43,6 @@ Trong thế giới lập trình cũng vậy, người ta quy các vấn đề / 
             
         }
     }
+
+
+Tới đây ta biết được **protocol** có thể được sử dụng bởi **class, struct** và cả **enum** (thật bá đạo). Khi **protocol** được **adopted** ở đâu thì nơi đó (class/struct/enum) phải định nghĩa và viết chi tiết cho tất cả các methods mà protocol đó có. Tới đây chúng ta thấy **protocol** có vẻ giống với khái niệm interface trong các ngôn ngữ hướng đối tượng khác như Java, C#, ... Trong **Swift protocol** không chỉ có method mà còn có **property** nữa (bá đạo tập 2)
