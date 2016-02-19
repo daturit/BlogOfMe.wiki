@@ -181,3 +181,26 @@ Protocol:class còn được sử dụng vào mục đích tạo delegate. Nếu
         weak var delegate:DownloaderDelegate?
         // Rõ ràng ở đây nếu ta không có :class phía trên protocol sẽ bị báo lỗi. Bỏ weak ra thì sẽ bị retaint cycle nên ta cần nó là như thế
     }
+
+### 5.  Optional Protocol Requirements
+
+Tới đây chúng ta đã biết 1 nguyên tắc cơ bản khi dùng protocol là trong đó có bao nhiêu method thì mình phải viết lại bấy nhiêu method khi mình adopt nó. Như vậy thì lỡ mà protocol đó có quá nhiều method thì sao trời, ngồi viết hết chắc cắn lưỡi quá @@.
+
+Apple cung cấp cho ta 1 giải pháp là dùng thêm từ khóa **@objc**, từ khóa này chỉ ra rằng protocol này có thể dùng được với code **Objective C**, nghe chả liên quan gì cả nhưng thật sự nó như vậy, bất kể ta có dùng code Objective C trong project hay không. Từ khóa này cũng sẽ làm cho protocol trở thành for class-only.
+
+    // Trước protocol sẽ có @objc
+    @objc protocol OptionalMethodsProtocol {
+        func mustImplement()
+        optional func haveNotImplement()
+    }
+
+    class SomeClass: OptionalMethodsProtocol {
+        @objc func mustImplement() { // từ khóa @objc ở đây là bắt buộc
+        
+    }
+    // ta không cần viết method haveNotImplement vì nó là optional
+
+    struct Pet:OptionalMethodsProtocol {} // báo lỗi vì protocol trên chỉ dành cho class
+
+    enum Status:OptionalMethodsProtocol {} // báo lỗi vì protocol trên chỉ dành cho class
+
