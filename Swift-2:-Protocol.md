@@ -46,3 +46,35 @@ Trong thế giới lập trình cũng vậy, người ta quy các vấn đề / 
 
 
 Tới đây ta biết được **protocol** có thể được sử dụng bởi **class, struct** và cả **enum** (thật bá đạo). Khi **protocol** được **adopted** ở đâu thì nơi đó (class/struct/enum) phải định nghĩa và viết chi tiết cho tất cả các methods mà protocol đó có. Tới đây chúng ta thấy **protocol** có vẻ giống với khái niệm interface trong các ngôn ngữ hướng đối tượng khác như Java, C#, ... Trong **Swift protocol** không chỉ có method mà còn có **property** nữa (bá đạo tập 2)
+
+
+    protocol HasName {
+        var name:String { get set } // thuộc tính khi được adopted phải được phép thay đổi
+        func fullName() -> String
+    }
+
+    protocol CanMove {
+        var legCount:Int { get }
+        func move()
+    }
+
+    // Ta có thể adopt nhiều protocol
+    struct Duck: HasName, CanMove {
+
+       // let name:String sẽ báo lỗi vì theo protocol thì biến này phải được phép thay đổi => đỗi let thành var
+       var name:String
+
+       let legCount:Int = 2 // ở đây let hay var đều được nhé, nhưng biến này mà cho đổi được thì kì lắm
+
+       func fullName() -> String {
+           return name
+       }
+
+       func move() {
+           print("I have \(legCount) legs and I can move. Let's move !!!")
+       }
+    }
+
+    var myDuck = Duck(name: "Donal")
+    print("Hello, I am \(myDuck.fullName())")
+    myDuck.move()
