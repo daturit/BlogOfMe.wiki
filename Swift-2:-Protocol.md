@@ -204,3 +204,9 @@ Apple cung cấp cho ta 1 giải pháp là dùng thêm từ khóa **@objc**, t�
 
     enum Status:OptionalMethodsProtocol {} // báo lỗi vì protocol trên chỉ dành cho class
 
+
+Vậy là thực tế Protocol trong Swift (thuần) sẽ không có khái niệm optional method ... nghĩa là nếu ta dùng Protocol cho 1 struct/enum thì có bao nhiu method thì viết bấy nhiu lại thôi :(
+-------------------
+
+**OK, hy vọng qua bài viết này mọi người sẽ hiểu hơn về Protocol, đặc biệt là trong Swift. Ngoài ra bài viết cũng chỉ là những cái rất cơ bản, chi tiết hơn các bạn nên tham khảo tại:** [đây](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/Protocols.html)
+
