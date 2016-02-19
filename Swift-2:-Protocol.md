@@ -78,3 +78,27 @@ Tới đây ta biết được **protocol** có thể được sử dụng bởi
     var myDuck = Duck(name: "Donal")
     print("Hello, I am \(myDuck.fullName())")
     myDuck.move()
+
+
+### 2. Mutating methods trong protocol
+
+Cơ bản về mutable mọi người có thể tham khảo tại link (này: can fix lai). **Mutabling method** trong **protocol** nghĩa là cho phép method đó thay đổi thuộc tính nội tại (instance property) của Struct hoặc Enum mà adopt protocol đó. Để minh họa mình sẽ edit lại enum DogStatus ở trên một chút:
+
+    protocol CanEat {
+        mutating func eat() 
+    }
+
+    enum DogStatus: CanMakeSound, CanEat {
+        // ... giống như khai báo ở vd đầu tiên
+
+        mutating func eat() {
+            switch self {
+                case .Normal:
+                    print("I am not hungry :(")
+            
+                case .BeHungry:
+                    print("I am eating ... Ok I am full")
+                    self = .Normal // cập nhật giá trị của enum
+           }
+        }
+    }
