@@ -4,3 +4,8 @@ Protocol đóng vai trò quan trọng trong việc ẩn đi logic của các đ�
 
 
 **Tôi không biết bạn là ai !! Nhưng tôi biết bạn có khả năng làm được cái tôi cần.**
+
+
+Để giúp mọi người hiểu nguyên lý trên mình sẽ lấy ví dụ mối quan hệ kinh điển là Chủ Nợ và Con Nợ.
+
+### 1. Hướng đối tượng cơ bản: biết tuốt về nhau, cứ có đối tượng là moi hết ra xài
