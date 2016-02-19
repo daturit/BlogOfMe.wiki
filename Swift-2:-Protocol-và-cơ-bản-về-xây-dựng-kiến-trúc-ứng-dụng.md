@@ -237,3 +237,23 @@ Tới đây ta có thể giải quyết vấn đề trên bằng Protocol
     borrowerObj.askForMoney(lenderObj, money: 1000)
     // Chủ nợ đòi tiền
     lenderObj.requestPayment()
+
+Điều gì xảy ra nếu ra có class Worker nào đó mà muốn vay tiền ?? Nếu Worker là subclass của Person thì mọi thứ khá đơn giản, nhưng nếu nó đang là subclass của 1 class khác thì sao ?? Ta biết trong hướng đối tượng, 1 class không thể kế thừa từ 2 class. Vì có Protocol rồi thì mọi thứ sẽ đơn giản hơn nhiều:
+
+    class Worker:SomeClass, BorrowerBehavior {
+        // mọi người thử viết cho class này nhé
+    }
+
+    // Hay thậm chí là 1 Company vừa phải vay tiền và lại vừa có thể đầu tư (cho vay)
+    class Company:OtherClass, BorrowerBehavior, LenderBehavior {
+        // ...
+    }
+
+Ta thấy rằng dù class Worker có nhìu logic của nó đến chừng nào thì việc mượn tiền chỉ cần adopt protocol BorrowerBehavior và viết chi tiết các method bên trong. Với Company cũng thế :).
+
+Lúc này 2 đối tượng Lender - Borrower không còn kết dính nữa, chúng cũng chẳng biết ai là ai, con nợ và chủ nợ lúc này chỉ còn là “người có khả năng cho vay” và “người có thể sẽ phải vay tiền”. Từ đó ta có thể linh hoạt sử dụng các đối tượng hơn, không cứ phải là Lender hay Borrower nữa.
+
+
+**### 4. Tầm quan trọng của Protocol**
+
+**Protocol** hầu như xuất hiện mọi nơi trong ứng dụng iOS, điển hình như: **UITableView và UICollectionView** chỉ làm nhiệm vụ layout các cell, scroll để thấy các cell tiếp theo. Nhưng chúng sẽ không tự giải quyết được có bao nhiêu item, section trong chúng, cũng như cell cho một vị trí cụ thế (indexPath) sẽ ra sao.... Những cái đó sẽ được “ủy thác" cho **datasource**. Tới đây mọi người cũng hiểu luôn cái **delegate** (cũng là dùng Protocol) của 2 view kinh điển này rồi nhé :).
