@@ -87,3 +87,93 @@ Protocol đóng vai trò quan trọng trong việc ẩn đi logic của các đ�
 Nếu chúng ta để ý sẽ thấy rằng hình như có gì đó không ổn .... Người mượn tiền thì biết rõ số tiền của người cho mượn và người cho mượn cũng thế. Giống kiểu bạn giật bóp tiền người ta rồi tự lấy tiền và khi nợ tới hạn người ta cũng đòi tiền theo cách mà bạn mượn tiền họ. Tới đây ta nói 2 đối tượng chủ nợ và con nợ **biết quá nhiều về nhau** hay nói 1 cách khác là **dính chặt vào nhau (tight)**. Mà đó là điều mà ta nên né tránh trong việc xây dựng ứng dụng có kiến trúc tốt.
 
 Thêm vào đó, cách viết trên ta giả sử nếu mà con nợ (Borrower) có thẻ tín dụng, tiền trong ngân hàng thì sao. Lúc đó ta phải update cả 2 object trên gần như toàn bộ logic cho vay tiền ra sao và trả tiền thế nào !!! Và điều này trong thực tế ta gặp rất nhìu, vd như mối quan hệ giữa đơn hàng (Order) và giỏ hàng (Cart) và Sản Phẩm hoặc Kho ... Theo cách trên là cứ lấy hết ruột gan nhau ra mà xài (dù chúng có được **encapsulation** hay không).
+
+Ta có thể thay đổi logic cho 2 đối tượng trên như sau:
+
+    // Chủ nợ
+    class Lender:Person {
+        var borrower:Borrower? // giả sử chủ nợ sẽ có 1 con nợ
+    
+        // Cho con nợ vay tiền
+        func lendMoney(borrower:Borrower, money:Int) -> Bool {
+            // Nếu tiền không đủ để cho mượn thì return false
+            guard self.money >= money else { return false }
+        
+            self.borrower = borrower
+            self.money -= money
+        
+            // Đưa tiền cho người mượn
+            borrower.receiveMoney(self, money: money)
+        
+            return true
+        }
+    
+        // Đòi nợ
+        func requestPayment() {
+        
+            if let borrower = self.borrower {
+            
+                if let returnMoney = borrower.payMoneyBack() {
+                    // Con nợ đã trả hết tiền nợ, xong !
+                    self.money += returnMoney
+                    self.borrower = nil
+                } else {
+                    // Trường hợp returnMoney = nil, con nợ vẫn chưa trả đc tiền \
+                }
+            
+            }
+        
+        }
+    }
+
+    // Con nợ
+    class Borrower:Person {
+        weak var lender:Lender?
+        var debt:Int = 0
+    
+        // Con nợ nhận tiền từ chủ nợ
+        func receiveMoney(lender:Lender, money:Int) {
+            self.lender = lender
+            debt = money
+            self.money += money
+        }
+    
+        // Trả nợ
+        func payMoneyBack() -> Int? {
+        
+            var returnMoney:Int?
+        
+            // Nếu đủ tiền thì trả hết, hết nợ
+            if money >= debt {
+                money -= debt
+                returnMoney = debt
+                debt = 0
+                self.lender = nil
+            } else {
+                // Chưa đủ tiển trả nên hẹn lần sau
+                return nil
+            }
+        
+            return returnMoney
+        }
+    
+        // Hỏi mượn tiền từ chủ nợ
+        func askForMoney(lender:Lender, money:Int) {
+            if lender.lendMoney(self, money: money) {
+                print("Yeah !!")
+            } else {
+                // Ặc phải tìm người khác để mượn rồi
+            }
+       }
+    }
+
+    // logic vay tiền và đòi tiền đâu đó trong project như sau
+
+    let lenderObj = Lender(name: "Teo", age: 22)
+    lenderObj.money = 2000
+    let borrowerObj = Borrower(name: "Ti", age: 18)
+
+    // Mượn tiền
+    borrowerObj.askForMoney(lenderObj, money: 1000)
+    // Chủ nợ đòi tiền
+    lenderObj.requestPayment()
