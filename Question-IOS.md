@@ -1,4 +1,4 @@
-## What considerations do you need when writing a UITableViewController which shows images downloaded from a remote server?
+**What considerations do you need when writing a UITableViewController which shows images downloaded from a remote server?**
 
  The important piece of information in the question is that the images are hosted remotely and they may take time to download, therefore when it asks for “considerations”, you should be talking about:
 
