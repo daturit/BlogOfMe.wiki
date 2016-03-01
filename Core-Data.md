@@ -29,7 +29,7 @@
     }
 
 
-**Save data from Core Data.**
+**Save data to Core Data.**
 
     func saveName(name: String) {
       //1
