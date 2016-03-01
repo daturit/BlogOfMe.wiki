@@ -65,3 +65,26 @@
 4. You commit your changes to person and save to disk by calling save on the managed object context. Note that save can throw an error, which is why you call it using the try keyword and within a do block.
 
 5. Congratulations! Your new managed object is now safely ensconced in your Core Data persistent store. Still within the do block, insert the new managed object into the people array so that it shows up in the table view when it reloads.
+
+
+**Fetching from Core Data**
+
+    override func viewWillAppear(animated: Bool) {
+      super.viewWillAppear(animated)
+ 
+      //1
+      let appDelegate = UIApplication.sharedApplication().delegate as! AppDelegate
+      let managedContext = appDelegate.managedObjectContext
+ 
+      //2
+      let fetchRequest = NSFetchRequest(entityName: "Person")
+ 
+      //3
+      do {
+        let results =
+          try managedContext.executeFetchRequest(fetchRequest)
+        people = results as! [NSManagedObject]
+      } catch let error as NSError {
+        print("Could not fetch \(error), \(error.userInfo)")
+      }
+    }
