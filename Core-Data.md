@@ -9,3 +9,21 @@
 
     //Change “names” to “people” and [String] to [NSManagedObject]
     var people = [NSManagedObject]()
+
+
+    //Replace both UITableViewDataSource methods
+    func tableView(tableView: UITableView,
+      numberOfRowsInSection section: Int) -> Int {
+        return people.count
+    }
+ 
+    func tableView(tableView: UITableView,
+      cellForRowAtIndexPath
+      indexPath: NSIndexPath) -> UITableViewCell {
+ 
+        let cell = tableView.dequeueReusableCellWithIdentifier("Cell")
+        let person = people[indexPath.row]
+ 
+        cell!.textLabel!.text = person.valueForKey("name") as? String
+        return cell!
+    }
