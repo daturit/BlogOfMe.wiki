@@ -11,3 +11,9 @@ http://www.appcoda.com/ios-programming-101-integrate-twitter-and-facebook-sharin
 server by swift: 
 https://github.com/IBM-Swift/Kitura
 https://github.com/necolt/Swifton
+
+lib hay: 
+https://github.com/Ramotion/animated-tab-bar
+https://github.com/Ramotion/circle-menu
+
+
