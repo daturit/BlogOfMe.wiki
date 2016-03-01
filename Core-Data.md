@@ -6,3 +6,6 @@
 
 
 **NSManagedObject** represents a single object stored in Core Data—you must use it to create, edit, save and delete from your Core Data persistent store. As you’ll see shortly, **NSManagedObject** is a shape-shifter. It can take the form of any entity in your data model, appropriating whatever attributes and relationships you defined.
+
+    //Change “names” to “people” and [String] to [NSManagedObject]
+    var people = [NSManagedObject]()
