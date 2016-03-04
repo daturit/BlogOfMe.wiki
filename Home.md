@@ -16,4 +16,7 @@ lib hay:
 https://github.com/Ramotion/animated-tab-bar
 https://github.com/Ramotion/circle-menu
 
+su dung lib qua lai giua objective-c va swift:
+https://developer.apple.com/library/ios/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html
+
 
