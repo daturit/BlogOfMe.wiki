@@ -61,3 +61,17 @@ In the NSColor extension we will add a new color called as lightRedColor which r
             return false
         }
     }
+
+### Test NSColor Extension
+
+            println(NSColor.lightRedColor()) //NSCustomColorSpace sRGB IEC61966-2.1 colorspace 1 0 0 0.5
+
+### Test NSString Extension
+
+    println(NSString.isValidEmailAddress(“ddas@knowstack.com”)) //true 
+    println(NSString.isValidEmailAddress(“d_das@knowstack.com@gmail.com”)) //false
+    println(NSString.isValidEmailAddress(“knowstack.com@gmail.com”)) //true  
+    println(NSString.isValidEmailAddress(“213213213213”)) //false
+
+**Reference**
+[https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/Extensions.html](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/Extensions.html)
