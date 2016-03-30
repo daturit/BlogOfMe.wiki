@@ -21,3 +21,17 @@ Swift Operators are unary, binary or ternary.
     print(30/20)
     print((Double)(30)/(Double) (20))
     print("Hello " + "You")
+    print(100%3)
+    print(-100%19)
+    print(100%3.14)
+
+### Swift Increment and Decrement Operator
+
+    var age = 10
+    age++ // it will be removed in Swift 3
+    age += 1
+    print(age)
+    
+    ++age // it will be removed in Swift 3
+    age += 1
+    print(age)
