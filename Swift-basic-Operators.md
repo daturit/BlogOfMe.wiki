@@ -104,3 +104,9 @@ Swift Operators are unary, binary or ternary.
     userDefinedTableColumnWidth = 200.0
     let newColumnWidthToBeUsed = userDefinedTableColumnWidth ?? defaultTableColumnWidth
     print("column width to be used in the screen is = \(newColumnWidthToBeUsed)")
+
+### Swift Closed Range Operators
+
+    for i in 1...3 {
+        print("i = \(i)")
+    }
