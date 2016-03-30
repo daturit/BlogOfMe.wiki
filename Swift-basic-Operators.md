@@ -2,7 +2,7 @@
 
 Swift Operators are unary, binary or ternary.
 
-# Swift Assignment Operators
+### Swift Assignment Operators
 
     et fromAmount = 100
     let fxRate = 23.21
