@@ -54,3 +54,28 @@ Swift Operators are unary, binary or ternary.
             Identity operators (=== and !==), which we use to test whether two object references both refer to the same    object instance                      
             Each of the above comparison operator returns a bool value
        */
+
+    let distance1 = 10.43
+    let distance2 = 12.32
+    print(distance1 == distance2)   //false
+    print(distance1 != distance2)   //true
+    print(distance1 > distance2)    //false
+    print(distance1 < distance2)    //true
+    print(distance1 >= distance2)   //false
+    print(distance1 <= distance2)   //true
+
+    let message1 = "Hello World"
+    let message2 = "Hello World"
+
+    print(message1 == message2)     //true
+    print(message1 != message2)     //false
+
+    let alert1 = NSData()
+    let alert2 = NSData()
+    let alert3 = alert1
+
+    print(alert1 === alert2)
+    print(alert1 === alert3)
+
+    print(alert1 !== alert2)
+    print(alert1 !== alert3)
