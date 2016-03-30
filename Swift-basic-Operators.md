@@ -79,3 +79,28 @@ Swift Operators are unary, binary or ternary.
 
     print(alert1 !== alert2)
     print(alert1 !== alert3)
+
+### Swift Ternary Conditional Operators
+    let initialMessage = "Hello John!"
+    let dateOfJoining = 2004
+    let finalMessage = initialMessage + (dateOfJoining == 2004 ? "Congratulation on completing 10 Year": "You have a couple of years to complete a decade with xyz corp. ")
+
+    print("finalMessage = \(finalMessage)")
+
+
+### Swift Nil Coalescing Operators
+     /*
+        The nil coalescing operator a??b unwraps an optional a if it contains a value or returns a default value b if a is nil
+        The expression a is always of type optional
+        */
+
+    let defaultTableColumnWidth = 100.0
+    var userDefinedTableColumnWidth: Double?
+    print("userDefinedTableColumnWidth = \(userDefinedTableColumnWidth)")
+
+    let columnWidthToBeUsed = userDefinedTableColumnWidth ?? defaultTableColumnWidth
+    print("column width to be used in the screen is = \(columnWidthToBeUsed)")
+
+    userDefinedTableColumnWidth = 200.0
+    let newColumnWidthToBeUsed = userDefinedTableColumnWidth ?? defaultTableColumnWidth
+    print("column width to be used in the screen is = \(newColumnWidthToBeUsed)")
