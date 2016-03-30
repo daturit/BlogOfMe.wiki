@@ -13,3 +13,11 @@ Swift Operators are unary, binary or ternary.
     print("position is \(position)")
     print("salary is \(salary)")
 
+### Swift Arithmetic Operator
+
+    print(2000+3000)
+    print(3000 - 2000)
+    print(20*30)
+    print(30/20)
+    print((Double)(30)/(Double) (20))
+    print("Hello " + "You")
