@@ -35,3 +35,22 @@ Swift Operators are unary, binary or ternary.
     ++age // it will be removed in Swift 3
     age += 1
     print(age)
+
+### Swift Unary Minus Operator
+    let delta = 10
+    let negativeDelta = -delta
+    let positiveDelta = -negativeDelta
+    print("negative delta = \(negativeDelta) & positiveDelta = \(positiveDelta)")
+
+### Swift Comparison Operator
+
+       /*
+            Equal to (a == b)
+            Not equal to (a != b)
+            Greater than (a > b)
+            Less than (a < b)             
+            Greater than or equal to (a >= b)
+            Less than or equal to (a <= b)”             
+            Identity operators (=== and !==), which we use to test whether two object references both refer to the same    object instance                      
+            Each of the above comparison operator returns a bool value
+       */
