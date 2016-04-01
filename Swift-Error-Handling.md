@@ -17,7 +17,7 @@ Some of the error scenarios can be as follows:
 
 ## Sample Code
 
-   do {
+       do {
 
         try **expression**
 
