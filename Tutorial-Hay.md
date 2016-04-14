@@ -14,3 +14,10 @@ https://www.raywenderlich.com/tag/glkit
 // fb login
 
 https://www.youtube.com/watch?v=cpANieebE2M
+
+// uber app
+[14:17:27] Phạm Hiếu: có nhiều place gần nhau
+[14:17:34] Phạm Hiếu: nó sẽ bị đè lên nhau
+[14:17:56] Phạm Hiếu: cluster annotion là group lại
+
+https://github.com/blackm00n/QTree-objc
