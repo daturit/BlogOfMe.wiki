@@ -46,3 +46,10 @@ https://github.com/blackm00n/QTree-objc
 [14:21:33] Phạm Hiếu: chứ kg pải cái current anno đâu nhé
 
 [14:21:39] Phạm Hiếu: ngâm kĩ
+
+
+ Vãi các thánh :)), cái thay đổi ngôn ngữ như Foody rất là dễ, có điều hơi hack 1 chút. Đó là cái base view controller có 1 hàm reset, nó trả lại đôi tượng mới cho cái navigation. Như vậy ko cần khởi động lại app.
+
+Ko biết cmt này có bị coi là vi phạm NDA ko trời.
+
+cái này tuỳ vào hiện thực của mỗi người, một giải pháp có thể là hiện thực 1 base view controller luôn đăng ký observer custom của mình (ex. language changed), tại đó gán ngôn ngữ mới vào pending_language_update, trigger hàm update_language nếu viewcontroller đang visible, nếu ko khi viewwillappear xử lý pending_language_update nếu nó khác nil, tại hàm xử lý thì dùng solution hay trick gì tuỳ mỗi người, trick mình hay dùng là có 1 cái service riêng (singeton) chuyên localize uiview, khởi tạo bằng map class=>function, vd button thì set tittle for state, label thì set tittle... tại base controller khi view did load thì attach cái service này vào toàn bộ subview (đệ quy) để lưu lại giá trị gốc thì sau đó mình có thể dùng bất kì thư viện i18n nào với giá trị gốc đó, với cách này chỉ tốn côn viết base với i18n, còn code bên dưới k ảnh hưởng gì, view cũng k cần reload
