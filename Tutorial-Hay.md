@@ -10,6 +10,8 @@ http://atnan.com/blog/2012/01/12/avoiding-duplicate-symbol-errors-during-linking
 
 https://www.cocoacontrols.com/controls/kxmenu
 
+https://github.com/sachinkesiraju/SKSplashView
+
 
 
 https://www.codementor.io/swift/tutorial/customize-parse-twitter-facebook-signup-login-view-animations
