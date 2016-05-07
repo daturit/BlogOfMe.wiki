@@ -12,6 +12,8 @@ https://www.cocoacontrols.com/controls/kxmenu
 
 https://github.com/sachinkesiraju/SKSplashView
 
+https://github.com/hACKbUSTER/UberGuide-iOS
+
 
 
 https://www.codementor.io/swift/tutorial/customize-parse-twitter-facebook-signup-login-view-animations
