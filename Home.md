@@ -1,5 +1,7 @@
 Welcome to the BlogOfMe wiki!
 
+https://swift.org/blog/swift-2-2-new-features/
+
 https://github.com/tuanphung/AMScrollingNavbar
 
 http://www.freesfx.co.uk/soundeffects/nature/?p=1
