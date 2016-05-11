@@ -1,5 +1,8 @@
 ### Google map
 
+// lib click tren man hinh roi detect toa do, xem view nao dang duoc chon
+https://github.com/Flipboard/FLEX
+
 http://www.appcoda.com/google-maps-api-tutorial/
 
 http://rshankar.com/datepicker-demo-in-swift/
