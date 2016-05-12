@@ -3,6 +3,9 @@
 // lib click tren man hinh roi detect toa do, xem view nao dang duoc chon
 https://github.com/Flipboard/FLEX
 
+// shadow
+http://mookid.dk/oncode/archives/3780
+
 http://www.appcoda.com/google-maps-api-tutorial/
 
 http://rshankar.com/datepicker-demo-in-swift/
