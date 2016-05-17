@@ -3,6 +3,9 @@
 // lib click tren man hinh roi detect toa do, xem view nao dang duoc chon
 https://github.com/Flipboard/FLEX
 
+// popover
+https://www.youtube.com/watch?v=Cb7JYIq2yyA
+
 // shadow
 http://mookid.dk/oncode/archives/3780
 
