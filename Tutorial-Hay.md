@@ -9,6 +9,9 @@ https://www.youtube.com/watch?v=Cb7JYIq2yyA
 // shadow
 http://mookid.dk/oncode/archives/3780
 
+// ui text Field in tableview
+https://www.andrewcbancroft.com/2015/02/12/custom-uitableviewcell-text-input-swift/
+
 http://www.appcoda.com/google-maps-api-tutorial/
 
 http://rshankar.com/datepicker-demo-in-swift/
