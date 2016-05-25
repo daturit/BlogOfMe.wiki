@@ -1,5 +1,8 @@
 Welcome to the BlogOfMe wiki!
 
+// education Swift
+https://github.com/hsavit1/Awesome-Swift-Education#json
+
 // open source IOS
 https://github.com/dkhamsing/open-source-ios-apps
 
