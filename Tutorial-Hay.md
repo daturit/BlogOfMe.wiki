@@ -3,6 +3,9 @@
 // lib click tren man hinh roi detect toa do, xem view nao dang duoc chon
 https://github.com/Flipboard/FLEX
 
+// nhieu bai viet hay
+http://mhorga.org/2016/04/18/using-metalkit-part-9.html
+
 // popover
 https://www.youtube.com/watch?v=Cb7JYIq2yyA
 
