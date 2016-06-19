@@ -6,6 +6,8 @@ https://github.com/hsavit1/Awesome-Swift-Education#json
 // open source IOS
 https://github.com/dkhamsing/open-source-ios-apps
 
+// https://creativesdk.adobe.com/docs/ios/#/articles/imageeditor/index.html
+
 
 http://phamchicong.blogspot.com/p/thu-vien.html
 https://swift.org/blog/swift-2-2-new-features/
